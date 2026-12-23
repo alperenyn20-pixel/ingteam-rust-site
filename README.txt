@@ -1,13 +1,19 @@
-KINGTEAM Netlify yayını
+KINGTEAM Netlify yayini
 
+GitHub deposu: https://github.com/alperenyn20-pixel/ingteam-rust-site
 Discord daveti: https://discord.gg/nvjyV834Zg
 YouTube: https://www.youtube.com/@KingTeamYT_
 
-Steam girişini çalıştırmak için:
-1. Bu klasörün tamamını Netlify'ye yükleyin (ZIP Drop ile statik ZIP yerine klasörü açıp içeriğini yüklemek veya Netlify CLI ile deploy önerilir; Functions klasörü de deploy edilmelidir).
-2. Netlify Site configuration > Environment variables bölümünde KINGTEAM_SESSION_SECRET adlı değişkene uzun, rastgele bir gizli değer girin.
-3. Yeniden deploy edin.
-4. Steam giriş bağlantısı /.netlify/functions/steam-login üzerinden çalışır. Giriş doğrulaması Steam OpenID callback ile sunucu tarafında yapılır.
-5. /api/me yerine /.netlify/functions/me uç noktası kullanılır. Ön yüz kodunda API yolu bu endpoint'e yönlendirilmelidir.
+Steam girisi icin Netlify'de:
+- GitHub deposunu mevcut siteye baglayin.
+- main dalini secin.
+- netlify.toml build publish "." ve functions directory "netlify/functions" ayarlarini yapar.
+- Environment variables bolumune KINGTEAM_SESSION_SECRET adiyla uzun, rastgele ve gizli bir deger ekleyin.
+- Bu degiskeni ekledikten sonra production deploy yapin.
 
-NOT: Bu paket Steam OpenID login/cookie doğrulama fonksiyonlarını içerir. VIP ödeme sağlayıcısı, ödeme webhook doğrulaması ve Rust RCON ile otomatik VIP verme henüz kurulmuş değildir. YouTube otomatik video çekimi için ayrıca YouTube Data API anahtarı ve function gerekir.
+Fonksiyon yolları:
+- /.netlify/functions/steam-login
+- /.netlify/functions/steam-callback
+- /.netlify/functions/me
+
+Not: Steam girisi canli ortamda deploy edilip test edilmelidir. VIP odeme sistemi, odeme webhook dogrulamasi, Rust RCON otomatik VIP verme ve YouTube Data API video cekimi henuz kurulmus degildir. Sunucu IP'si, oyuncu sayilari, wipe tarihleri, VIP fiyatlari ve istatistikler demo verileridir.
