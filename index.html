@@ -152,6 +152,47 @@ document.querySelectorAll('a[href^="/checkout"]').forEach(link => {
     }
   });
 });
+// Steam profilini üst menüde göster
+async function showSteamProfile() {
+  const loginButton = document.querySelector(".navbtn");
+  if (!loginButton) return;
+
+  try {
+    const response = await fetch("/.netlify/functions/me", {
+      credentials: "include"
+    });
+
+    const user = await response.json();
+
+    if (!user.authenticated || !user.steamLinked) return;
+
+    const account = document.createElement("a");
+    account.href = "https://steamcommunity.com/profiles/" + encodeURIComponent(user.steamId);
+    account.target = "_blank";
+    account.rel = "noopener";
+    account.style.cssText = "display:flex;align-items:center;gap:10px;text-decoration:none;color:#f5c451;border:1px solid #b88b28;border-radius:12px;padding:6px 12px;";
+
+    if (user.avatar) {
+      const avatar = document.createElement("img");
+      avatar.src = user.avatar;
+      avatar.alt = "Steam profil fotoğrafı";
+      avatar.style.cssText = "width:34px;height:34px;border-radius:50%;object-fit:cover;";
+      account.appendChild(avatar);
+    }
+
+    const name = document.createElement("span");
+    name.textContent = user.name || "Steam Kullanıcısı";
+    name.style.cssText = "font-weight:700;font-size:13px;";
+    account.appendChild(name);
+
+    loginButton.replaceWith(account);
+  } catch (error) {
+    console.error("Steam profili yüklenemedi:", error);
+  }
+}
+
+showSteamProfile();
+
 </script>
 
 </body></html>
