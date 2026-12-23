@@ -5,7 +5,7 @@ function safeEqual(a,b) {
   return aa.length===bb.length && crypto.timingSafeEqual(aa,bb);
 }
 export default async (request) => {
-  const secret=process.env.KINGTEAM_SESSION_SECRET;
+ const secret = Netlify.env.get("KINGTEAM_SESSION_SECRET");
   const cookies=request.headers.get("cookie") || "";
   const raw=cookies.split(";").map(x=>x.trim()).find(x=>x.startsWith(cookieName+"="))?.slice(cookieName.length+1);
   if (!secret || !raw) return Response.json({authenticated:false,steamLinked:false});
