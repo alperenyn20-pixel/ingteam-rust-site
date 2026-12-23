@@ -6,7 +6,7 @@ function sign(value, secret) {
 }
 export default async (request) => {
   const url = new URL(request.url);
-  const secret = Netlify.env.get("KINGTEAM_SESSION_SECRET");
+  const secret = process.env.KINGTEAM_SESSION_SECRET;
   if (!secret) return new Response("Steam oturum anahtarı ayarlanmamış.", { status: 500 });
   const params = url.searchParams;
   if (params.get("openid.mode") !== "id_res") return new Response("Steam girişi doğrulanamadı.", { status: 400 });
