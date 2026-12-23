@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KINGTEAM | Rust Topluluğu</title>
+<meta name="description" content="KINGTEAM Rust sunucusu, VIP Pass paketleri, videolar ve Discord topluluğu.">
+<link rel="icon" href="kingteam-logo.webp">
+<style>
+:root{--gold:#f5b51b;--gold2:#ffdf72;--silver:#c8ced5;--bg:#070809;--panel:#111416;--muted:#aeb4b9;--line:#785719}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f4f3ef;font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1400px,94%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080909ed;border-bottom:1px solid #8e681e;backdrop-filter:blur(12px)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:2px;font-size:23px;white-space:nowrap}
+.brand img{width:48px;height:48px;object-fit:contain;border-radius:50%}.brand b{color:var(--gold)}
+.links{display:flex;align-items:center;gap:23px;font-size:13px;font-weight:800;color:#d6d7d8}.links a:hover{color:var(--gold)}
+.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--gold);padding:12px 17px;border-radius:7px;font-weight:900;font-size:13px;background:linear-gradient(135deg,#2b210b,#090909);color:var(--gold2);box-shadow:0 0 16px #f4b51b22}
+.hero{position:relative;min-height:490px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#050607ef 0%,#050607b5 44%,#05060730 100%),linear-gradient(0deg,#080909 0%,transparent 40%),url('rust-hero.jpg') center 45%/cover}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#f6a51b22,transparent 45%);animation:pulse 5s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45;filter:brightness(1.4)}}.hero-inner{position:relative;padding:65px 0;max-width:760px}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:4px;font-weight:900;text-transform:uppercase}
+h1{font-size:clamp(52px,8vw,92px);line-height:.92;letter-spacing:-4px;margin:18px 0;text-shadow:0 5px 25px #000}
+h1 span{background:linear-gradient(90deg,#fff,#aeb7c0 35%,#ffd24e 65%,#a76b08);background-clip:text;color:transparent}
+.hero p{max-width:600px;color:#d5d5d2;line-height:1.7;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn.primary{background:linear-gradient(120deg,#ffe17b,#d99100);color:#171006;border:0}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.pill{padding:9px 13px;border:1px solid #9b741f;background:#080a0bd9;border-radius:30px;font-size:12px;color:#e8e1d1}
+main{padding:30px 0 65px}.grid{display:grid;grid-template-columns:1.15fr 1.3fr 1fr;gap:16px}.panel{background:linear-gradient(145deg,#171b1d,#0b0d0e);border:1px solid #8e681e;border-radius:13px;overflow:hidden;box-shadow:0 8px 35px #0008,0 0 18px #f3b51a12}
+.panel-head{display:flex;align-items:center;gap:10px;padding:17px 19px;border-bottom:1px solid #ffffff16;font-size:18px;font-weight:1000}.ico{color:var(--gold);font-size:23px}
+.server-body{padding:15px}.server-photo{height:125px;border-radius:8px;background:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80') center/cover;display:flex;align-items:end;padding:12px;font-weight:900;text-shadow:0 2px 5px #000}
+.status{color:#62ed8c;font-size:12px;font-weight:900}.rows{margin-top:12px}.rowline{display:flex;justify-content:space-between;gap:8px;padding:9px 2px;border-bottom:1px solid #ffffff12;font-size:12px;color:#c6c9c9}.rowline b{color:#fff;text-align:right}.copy{border:0;background:#30230a;color:var(--gold2);padding:4px 8px;border-radius:4px}
+.progress{height:8px;background:#292d2e;border-radius:9px;overflow:hidden;margin:12px 0}.progress i{display:block;width:86%;height:100%;background:linear-gradient(90deg,#b77a09,#ffe16c)}
+.vip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:13px}
+.vip{border:1px solid #777d80;border-radius:9px;padding:13px 10px;text-align:center;background:linear-gradient(160deg,#252a2d,#101213)}
+.vip.featured{border-color:var(--gold);box-shadow:0 0 17px #e5a40035}.vip.elite{border-color:#9877e8}
+.vip h3{margin:7px 0;color:var(--silver);font-size:18px}.vip.featured h3{color:var(--gold2)}.vip.elite h3{color:#c6adff}
+.vip ul{padding-left:15px;text-align:left;color:#c5c7c7;font-size:11px;line-height:1.8;min-height:105px}.price{font-size:20px;font-weight:1000;margin:12px 0;color:#fff}.price small{font-size:10px;color:#aeb4b9}.buy{display:block;padding:9px 5px;border-radius:6px;background:#292d30;border:1px solid #777;color:#fff;font-size:11px;font-weight:900}.featured .buy{background:linear-gradient(120deg,#ffe17b,#d99100);color:#171006;border:0}
+.discord-body{padding:15px}.discord-art{height:118px;border-radius:8px;background:linear-gradient(90deg,#1119,#1115),url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80') center/cover}.discord-body h3{margin:14px 0 7px}.discord-body p{font-size:12px;color:var(--muted);line-height:1.6}.checks{list-style:none;padding:0;color:#d8d9d7;font-size:12px;line-height:2}.checks li:before{content:'✓';color:#70e99a;font-weight:900;margin-right:8px}
+.lower{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:17px}.videos{padding:0 15px 15px}.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.video-img{height:125px;border-radius:8px;background-size:cover;background-position:center;position:relative;border:1px solid #5e5e5e}.video-img:after{content:'▶';position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:27px;text-shadow:0 2px 8px #000}.video:nth-child(1) .video-img{background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80')}.video:nth-child(2) .video-img{background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80')}.video:nth-child(3) .video-img{background-image:url('https://images.unsplash.com/photo-1493711662062-fa541adav?auto=format&fit=crop&w=700&q=80')}
+.video h4{font-size:12px;margin:9px 0 4px}.video small{color:#aeb4b9;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:15px}.stat{background:#ffffff08;border:1px solid #ffffff12;border-radius:8px;padding:17px 8px;text-align:center}.stat strong{display:block;color:var(--gold2);font-size:24px}.stat span{font-size:11px;color:#b8bdbd}
+section.anchor{scroll-margin-top:90px}.join{margin-top:17px;padding:28px;border:1px solid #72551c;border-radius:12px;background:linear-gradient(100deg,#17130a,#111416);display:flex;justify-content:space-between;align-items:center;gap:20px}.join h2{margin:0 0 6px}.join p{margin:0;color:var(--muted);font-size:13px}
+footer{border-top:1px solid #ffffff15;padding:25px 0;color:#82898c;font-size:11px;display:flex;justify-content:space-between;gap:15px}
+.demo{font-size:10px;color:#9b9b9b;text-align:center;margin-top:15px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.grid .discord{grid-column:span 2}.lower{grid-template-columns:1fr}.links{gap:12px}}
+@media(max-width:680px){nav{height:auto;padding:12px 0;flex-wrap:wrap}.links{order:3;width:100%;overflow:auto;padding:8px 0}.links a{white-space:nowrap}.navbtn{font-size:11px;padding:9px}.brand{font-size:19px}.hero{min-height:450px}.hero-inner{padding:55px 0}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.grid .discord{grid-column:auto}.vip-grid{grid-template-columns:1fr}.vip ul{min-height:0}.video-grid{grid-template-columns:1fr}.video-img{height:175px}.join,footer{display:block}.join .btn{margin-top:15px}footer div+div{margin-top:9px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#"><img src="kingteam-logo.webp" alt="KINGTEAM logo"> KING<b>TEAM</b></a>
+<div class="links"><a href="#">Ana Sayfa</a><a href="#sunucu">Sunucu</a><a href="#vip">VIP Pass</a><a href="#videolar">Videolar</a><a href="#topluluk">Topluluk</a></div>
+<a class="navbtn" href="/.netlify/functions/steam-login?return=%2Fhesabim">♙ Steam ile Giriş Yap</a>
+</nav></header>
+<section class="hero"><div class="wrap hero-inner">
+<div class="kicker">RUST • SURVIVAL • COMMUNITY</div><h1><span>KINGTEAM</span></h1>
+<p>Bu dünyada güven yok, sadece takımın var. Baskınlar, üs savaşları, etkinlikler ve sıfırdan efsaneye uzanan Rust macerasına katıl!</p>
+<div class="actions"><a class="btn primary" href="https://www.youtube.com/@KingTeamYT_" target="_blank">▶ YouTube'a Abone Ol</a><a class="btn" target="_blank" rel="noopener" href="https://discord.gg/nvjyV834Zg" target="_blank" rel="noopener">◉ Discord'a Katıl</a><a class="btn" href="#sunucu">☢ Sunucuya Göz At</a></div>
+<div class="quick"><span class="pill">☢ Resmî Rust Sunucusu</span><span class="pill">♛ VIP Ayrıcalıkları</span><span class="pill">▶ Yeni Videolar</span></div>
+</div></section>
+<main class="wrap">
+<div class="grid">
+<section class="panel anchor" id="sunucu"><div class="panel-head"><span class="ico">☢</span> RUST SUNUCUMUZ</div><div class="server-body">
+<div class="server-photo">KINGTEAM RUST | TR • 2X • SOLO/DUO</div><p class="status">● ÇEVRİMİÇİ <span style="float:right;color:#ddd">ÖRNEK SUNUCU DURUMU</span></p>
+<div class="rows"><div class="rowline"><span>Sunucu IP</span><b>play.kingteamrust.com <button class="copy" onclick="navigator.clipboard?.writeText('play.kingteamrust.com')">Kopyala</button></b></div><div class="rowline"><span>Oyuncu sayısı</span><b>214 / 250</b></div><div class="progress"><i></i></div><div class="rowline"><span>Harita boyutu</span><b>4500</b></div><div class="rowline"><span>Son wipe</span><b>Örnek: 20 Aralık</b></div><div class="rowline"><span>Sonraki wipe</span><b>Örnek: 27 Aralık</b></div></div>
+</div></section>
+<section class="panel anchor" id="vip"><div class="panel-head"><span class="ico">♛</span> VIP PASS PAKETLERİ</div><div class="vip-grid">
+<article class="vip"><h3>♜ VIP</h3><ul><li>Başlangıç kiti</li><li>Oyun içi özel sohbet etiketi</li><li>Özel oyun içi VIP etiketi</li><li>Günlük oyun içi ödül</li></ul><div class="price">₺149 <small>/ ay</small></div><a class="buy" href="#odeme">Satın Al</a></article>
+<article class="vip featured"><h3>♛ VIP+</h3><ul><li>Gelişmiş başlangıç kiti</li><li>Ekstra toplama bonusu</li><li>Özel oyun içi skin paketi</li><li>Gelişmiş oyun içi ayrıcalıklar</li></ul><div class="price">₺249 <small>/ ay</small></div><a class="buy" href="#odeme">Satın Al</a></article>
+<article class="vip elite"><h3>♕ ELITE</h3><ul><li>Elite başlangıç kiti</li><li>Özel oyun içi kozmetik seti</li><li>Oyun içi öncelikli giriş</li><li>Özel oyun içi Elite etiketi</li></ul><div class="price">₺399 <small>/ ay</small></div><a class="buy" href="#odeme">Satın Al</a></article>
+</div></section>
+<section class="panel anchor discord" id="topluluk"><div class="panel-head"><span class="ico" style="color:#9a8cff">◉</span> DISCORD TOPLULUĞUMUZ</div><div class="discord-body"><div class="discord-art"></div><h3>Ekibe sen de katıl!</h3><p>Duyurular, etkinlikler, takım arkadaşları ve VIP destek kanalları tek yerde.</p><ul class="checks"><li>Sunucu duyuruları</li><li>VIP destek ve işlemler</li><li>Etkinlikler & çekilişler</li><li>Oyuncu bul / takım kur</li></ul><a class="btn" target="_blank" rel="noopener" href="https://discord.gg/nvjyV834Zg" target="_blank" rel="noopener">Discord'a Katıl ↗</a></div></section>
+</div>
+<div class="lower">
+<section class="panel anchor" id="videolar"><div class="panel-head"><span class="ico" style="color:#ff5148">▶</span> KINGTEAM YOUTUBE</div>
+<div class="videos">
+  <a class="video" id="serverIntro" href="https://www.youtube.com/@KingTeamYT_" target="_blank" rel="noopener">
+    <div class="video-img" style="height:190px;background-image:linear-gradient(0deg,#0008,#0002),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=85')"></div>
+    <h4>☢ KINGTEAM RUST SUNUCU TANITIMI</h4><small>Sunucu tanıtım videosu için ayrılmış sabit alan</small>
+  </a>
+  <div class="panel-head" style="padding:18px 0 12px;border:0">🔥 EN YENİ VİDEOLAR</div>
+  <div class="video-grid" id="latestVideos"><p class="video-status">Kanalın en yeni videoları yükleniyor…</p></div>
+  <div class="panel-head" style="padding:22px 0 12px;border:0">🏆 EN POPÜLER VİDEOLAR</div>
+  <div class="video-grid" id="popularVideos"><p class="video-status">Kanalın popüler videoları yükleniyor…</p></div>
+</div></section>
+</section>
+<section class="panel"><div class="panel-head"><span class="ico">▥</span> TOPLULUK İSTATİSTİKLERİ</div><div class="stats"><div class="stat"><strong>214/250</strong><span>Aktif oyuncu</span></div><div class="stat"><strong>99.8%</strong><span>Sunucu uptime</span></div><div class="stat"><strong>2.8K</strong><span>Topluluk üyesi</span></div><div class="stat"><strong>7/24</strong><span>Aktif destek</span></div></div></section>
+</div>
+<section class="panel anchor" id="odeme" style="margin-top:17px;padding:22px">
+  <div class="panel-head" style="padding:0 0 14px;border:0"><span class="ico">💳</span> GÜVENLİ ÖDEME</div>
+  <p style="color:#c6c9c9;font-size:13px;line-height:1.7;margin:0">
+    VIP paketleri KINGTEAM Rust sunucusu içindir; Discord rolü satışı değildir.
+    Satın alma sırasında ödeme adımı açılacak ve ödeme onayından sonra oyun içi VIP tanımlanacaktır.
+    Ödeme sağlayıcısı henüz bağlanmadığı için bu demo sürümünde gerçek tahsilat yapılmaz.
+  </p>
+  <p style="color:#f5c85a;font-size:12px;margin:12px 0 0">Ödeme altyapısı bağlanınca: paket seçimi → oyuncu SteamID → güvenli ödeme → ödeme onayı → oyun içi VIP.</p>
+</section>
+<div class="join"><div><h2>Bir sonraki wipe'ta yerini al!</h2><p>KingTeam topluluğuna katıl, maceranın parçası ol.</p></div><a class="btn primary" href="https://www.youtube.com/@KingTeamYT_" target="_blank">KINGTEAM'i Takip Et ↗</a></div>
+<p class="demo">Tasarım önizlemesindeki sunucu durumu, oyuncu sayıları, istatistikler, VIP fiyatları ve paket içerikleri örnektir; gerçek sistem bilgisi değildir. Ödeme altyapısı henüz bağlı değildir.</p>
+</main>
+<footer class="wrap"><div>© 2026 KINGTEAM • RUST COMMUNITY</div><div>ALTIN TAÇ ALTINDA HAYATTA KAL.</div></footer>
+
+<script>
+/*
+  Backend endpoints required for live integrations:
+  GET /api/me -> { authenticated: true/false, steamLinked: true/false }
+  GET /api/youtube/videos?kind=latest|popular -> [{id,title,thumbnail,url}]
+  GET /auth/steam?return=... -> Steam OpenID login and secure return
+  /checkout?plan=vip|vipplus|elite -> server-verified checkout
+*/
+async function loadKingTeamVideos(kind, targetId) {
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  try {
+    const response = await fetch('/api/youtube/videos?kind=' + encodeURIComponent(kind));
+    if (!response.ok) throw new Error('API not configured');
+    const videos = await response.json();
+    if (!Array.isArray(videos) || !videos.length) throw new Error('No videos');
+    target.innerHTML = '';
+    videos.slice(0, 3).forEach(video => {
+      const a = document.createElement('a');
+      a.className = 'video';
+      a.href = video.url || ('https://www.youtube.com/watch?v=' + video.id);
+      a.target = '_blank'; a.rel = 'noopener';
+      const thumb = document.createElement('div');
+      thumb.className = 'video-img';
+      thumb.style.backgroundImage = 'url("' + (video.thumbnail || ('https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg')) + '")';
+      const title = document.createElement('h4'); title.textContent = video.title || 'KINGTEAM videosu';
+      const meta = document.createElement('small'); meta.textContent = kind === 'latest' ? 'En yeni video' : 'En popüler video';
+      a.append(thumb, title, meta); target.appendChild(a);
+    });
+  } catch (_) {
+    target.innerHTML = '<p class="video-status">Otomatik video akışı etkinleştirildiğinde burada görünecek. <a href="https://www.youtube.com/@KingTeamYT_" target="_blank" rel="noopener">YouTube kanalını aç ↗</a></p>';
+  }
+}
+loadKingTeamVideos('latest', 'latestVideos');
+loadKingTeamVideos('popular', 'popularVideos');
+
+// Checkout is gated by server-verified Steam account status.
+document.querySelectorAll('a[href^="/checkout"]').forEach(link => {
+  link.addEventListener('click', async function(event) {
+    event.preventDefault();
+    const checkoutUrl = this.getAttribute('href');
+    try {
+      const res = await fetch('/.netlify/functions/me', { credentials: 'include' });
+      const user = res.ok ? await res.json() : { authenticated: false, steamLinked: false };
+      if (!user.authenticated || !user.steamLinked) {
+        location.href = '/.netlify/functions/steam-login?return=' + encodeURIComponent(checkoutUrl);
+      } else {
+        location.href = checkoutUrl;
+      }
+    } catch (_) {
+      location.href = '/.netlify/functions/steam-login?return=' + encodeURIComponent(checkoutUrl);
+    }
+  });
+});
+</script>
+
+</body></html>
