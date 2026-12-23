@@ -84,12 +84,15 @@ export default async (request) => {
     });
 
   } catch (error) {
+    console.error("Steam profil hatası:", error);
+
     return Response.json({
       authenticated: true,
       steamLinked: true,
-      steamId: "",
+      steamId: data.steamId || "",
       name: "Steam Kullanıcısı",
-      avatar: ""
+      avatar: "",
+      profileError: String(error.message || error)
     });
   }
 };
